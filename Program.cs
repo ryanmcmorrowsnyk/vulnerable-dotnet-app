@@ -17,6 +17,7 @@ using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+#pragma warning disable SYSLIB0011 // BinaryFormatter is obsolete
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -67,7 +68,7 @@ namespace VulnerableDotNetApp
             services.AddMvc();
         }
 
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             // VULNERABILITY: Debug mode enabled in production
             app.UseDeveloperExceptionPage();
